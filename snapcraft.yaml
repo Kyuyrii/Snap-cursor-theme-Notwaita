@@ -1,0 +1,33 @@
+name: cursor-theme-notwaita
+build-base: core24
+base: bare
+version: '1.0.0-alpha1'
+platforms:
+  all:
+    build-on: [amd64]
+    build-for: [all]
+summary: Notwaita cursors
+description: |
+  A Snap that allows you to use Notwaita cursors in Snap apps
+grade: stable
+confinement: strict
+
+slots:
+  icon-themes:
+    interface: content
+    source:
+      read:
+        - $SNAP/usr/share/icons/Notwaita-Black
+        - $SNAP/usr/share/icons/Notwaita-Gray
+        - $SNAP/usr/share/icons/Notwaita-White
+
+parts:
+  notwaita-cursors:
+    plugin: dump
+    source: https://github.com/ful1e5/notwaita-cursor/releases/download/v$SNAPCRAFT_PROJECT_VERSION/Notwaita.tar.xz
+    organize:
+      Notwaita-Black: usr/share/icons/Notwaita-Black
+      Notwaita-Gray: usr/share/icons/Notwaita-Gray
+      Notwaita-White: usr/share/icons/Notwaita-White
+    prime:
+      - usr/share/icons
