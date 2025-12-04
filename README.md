@@ -1,0 +1,1 @@
+# Snap-cursor-theme-Notwaita
